@@ -19,7 +19,7 @@
 }
 
 .case-back:hover {
-  color: var(--primary-mint);
+  color: var(--accent);
   opacity: 1;
 }
 
@@ -33,7 +33,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--primary-mint);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 
@@ -81,7 +81,7 @@
   display: block;
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--primary-mint);
+  color: var(--accent);
 }
 
 .case-metric-label {
@@ -116,7 +116,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--primary-mint);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .case-next:hover .case-next-title {
-  color: var(--primary-mint);
+  color: var(--accent);
 }
 
 .case-next:hover svg {
@@ -223,9 +223,9 @@
   flex-shrink: 0;
   padding: 0.15rem 0.5rem;
   border-radius: 5px;
-  background: var(--mint-dim);
-  border: 1px solid var(--border-mint);
-  color: var(--primary-mint);
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;

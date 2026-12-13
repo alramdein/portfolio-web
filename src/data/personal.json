@@ -2,7 +2,7 @@
   "name": "Alif Ramdani",
   "role": "Backend Engineer",
   "specialty": "Distributed & Scalable Systems",
-  "description": "I design and ship distributed systems at production scale. API gateways, microservices, high-throughput pipelines, and the LLM-backed products that run on top of them.",
+  "description": "I build backend systems that have to stay up under load: API gateways, event pipelines, and the AI services that run on top of them.",
   "about": "Backend engineer with 4+ years designing and shipping distributed systems at production scale: API gateways, async task pipelines, data warehouses, and microservice migrations. Deep in Go and Node.js, with hands-on experience integrating AI into real infrastructure: RAG-based Text2SQL, statistical forecasting, and MCP servers that plug AI agents directly into production services. Focused on systems that are observable, reliable, and scalable.",
   "avatar": "/avatar.jpg",
   "metrics": [
@@ -50,9 +50,27 @@
     "location": "Jakarta, Indonesia"
   },
   "social": {
-    "linkedin": "https://www.linkedin.com/in/alif-ramdani/",
     "github": "https://github.com/alramdein",
+    "linkedin": "https://www.linkedin.com/in/alif-ramdani/",
     "youtube": "https://www.youtube.com/@aliframdanihq",
-    "medium": "https://medium.com/@alramdein"
-  }
+    "blog": "https://blog.aliframdani.com"
+  },
+  "expertise": [
+    {
+      "area": "Distributed systems",
+      "detail": "Go, Kafka, RabbitMQ, microservices"
+    },
+    {
+      "area": "API platforms",
+      "detail": "Gateways, auth, rate limiting, canary routing"
+    },
+    {
+      "area": "Data & performance",
+      "detail": "PostgreSQL, ClickHouse, Redis tuning"
+    },
+    {
+      "area": "AI infrastructure",
+      "detail": "RAG, Text-to-SQL, MCP servers"
+    }
+  ]
 }

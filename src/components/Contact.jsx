@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import personalData from '../data/personal.json'
 import Reveal from './Reveal'
-import { ArrowIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from './Icons'
+import { ArrowIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon, YoutubeIcon } from './Icons'
 import './Contact.css'
 
 const DEFAULT_MESSAGE = `Hi Alif,
@@ -9,8 +9,6 @@ const DEFAULT_MESSAGE = `Hi Alif,
 I came across your portfolio and I'd love to talk about a role / project we're working on.
 
 A bit of context:
-
-Looking forward to hearing from you!
 
 Best regards,`
 
@@ -55,27 +53,11 @@ function Contact() {
         <Reveal className="section-head">
           <span className="section-eyebrow">Contact</span>
           <h2 className="section-title">Get in touch</h2>
-          <p className="section-lead">
-            Email is the fastest way to reach me.
-          </p>
+          <p className="section-lead">Email is the fastest way to reach me.</p>
         </Reveal>
 
         <div className="contact-layout">
           <Reveal className="contact-aside">
-            <div className="contact-identity">
-              <img
-                className="contact-avatar"
-                src={personalData.avatar}
-                alt={personalData.name}
-                width="56"
-                height="56"
-                loading="lazy"
-              />
-              <span className="contact-identity-text">
-                <span className="contact-name">{personalData.name}</span>
-                <span className="contact-role">{personalData.role}</span>
-              </span>
-            </div>
 
             <button className="email-card" onClick={copyEmail} type="button">
               <span className="email-icon"><MailIcon /></span>
@@ -109,6 +91,9 @@ function Contact() {
               </a>
               <a href={personalData.social.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <GithubIcon />
+              </a>
+              <a href={personalData.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <YoutubeIcon />
               </a>
             </div>
           </Reveal>
@@ -150,7 +135,7 @@ function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  rows="9"
+                  rows="6"
                   placeholder="Tell me about the role or the project..."
                   required
                 />

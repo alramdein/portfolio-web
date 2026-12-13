@@ -8,8 +8,8 @@
 /* Sections */
 .section {
   position: relative;
-  padding: clamp(4rem, 9vw, 7rem) 0;
-  scroll-margin-top: 90px;
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+  scroll-margin-top: 64px;
 }
 
 .section + .section {
@@ -18,30 +18,33 @@
 
 .section-head {
   max-width: 680px;
+  margin-bottom: 2rem;
 }
 
 .section-eyebrow {
   display: inline-block;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--primary-mint);
-  margin-bottom: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
 }
 
 .section-title {
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--text-light);
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.5rem;
 }
 
 .section-lead {
-  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: var(--text-muted);
   max-width: 62ch;
 }
@@ -52,9 +55,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  padding: 14px 28px;
+  padding: 12px 22px;
   border-radius: 9999px;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -78,12 +81,12 @@
 }
 
 .btn-primary {
-  background: var(--primary-mint);
+  background: var(--accent);
   color: var(--bg-main);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 12px 32px rgba(8, 248, 184, 0.28);
+  box-shadow: 0 12px 32px rgba(240, 160, 80, 0.22);
 }
 
 .btn-ghost {
@@ -93,9 +96,9 @@
 }
 
 .btn-ghost:hover {
-  border-color: var(--border-mint);
-  color: var(--primary-mint);
-  background: var(--mint-dim);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--accent);
+  background: var(--surface-hover);
 }
 
 .btn-sm {
@@ -112,10 +115,11 @@
   display: inline-block;
   padding: 0.3rem 0.7rem;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 0.73rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.01em;
 }
