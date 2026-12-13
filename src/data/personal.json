@@ -2,7 +2,7 @@
   "name": "Alif Ramdani",
   "role": "Backend Engineer",
   "specialty": "Distributed & Scalable Systems",
-  "description": "I build backend systems that have to stay up under load: API gateways, event pipelines, and the AI services that run on top of them.",
+  "description": "I build reliable and scalable systems: API gateways, event pipelines, and AI backends.",
   "about": "Backend engineer with 4+ years designing and shipping distributed systems at production scale: API gateways, async task pipelines, data warehouses, and microservice migrations. Deep in Go and Node.js, with hands-on experience integrating AI into real infrastructure: RAG-based Text2SQL, statistical forecasting, and MCP servers that plug AI agents directly into production services. Focused on systems that are observable, reliable, and scalable.",
   "avatar": "/avatar.jpg",
   "metrics": [
