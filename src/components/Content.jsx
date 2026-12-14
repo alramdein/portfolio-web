@@ -5,7 +5,7 @@ import { ArrowIcon, PenIcon, PlayIcon, YoutubeIcon } from './Icons'
 import './Content.css'
 
 const formatDate = iso =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 function Content() {
   const { posts, videos } = useFeed()
