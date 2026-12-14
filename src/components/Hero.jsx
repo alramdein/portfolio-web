@@ -1,91 +1,59 @@
-import { Link } from 'react-router-dom'
 import personalData from '../data/personal.json'
 import skillsData from '../data/skills.json'
-import { ArrowIcon, GithubIcon, LinkedinIcon, MailIcon, PinIcon } from './Icons'
+import { GithubIcon, LinkedinIcon, MailIcon, PenIcon, PinIcon, YoutubeIcon } from './Icons'
 import './Hero.css'
 
+const SOCIALS = [
+  { key: 'github', label: 'GitHub', Icon: GithubIcon },
+  { key: 'linkedin', label: 'LinkedIn', Icon: LinkedinIcon },
+  { key: 'youtube', label: 'YouTube', Icon: YoutubeIcon },
+  { key: 'blog', label: 'Blog', Icon: PenIcon },
+]
+
 function Hero() {
+  const { name, role, description, expertise, avatar, contact, social } = personalData
+
   return (
     <section className="hero" id="home">
-      <div className="hero-container">
-        <div className="hero-left">
-          <p className="hero-eyebrow">
-            <span className="status-dot" aria-hidden="true"></span>
-            Go · Node.js · Python · 4+ years in production
-          </p>
+      <div className="card">
+        <img className="card-avatar" src={avatar} alt={name} width="88" height="88" />
 
-          <h1 className="hero-title">{personalData.name}</h1>
+        <h1 className="card-name">{name}</h1>
+        <p className="card-role">
+          {role}
+          <span className="card-sep" aria-hidden="true">·</span>
+          <PinIcon /> {contact.location}
+        </p>
 
-          <p className="hero-role">
-            {personalData.role}
-            <span className="role-divider" aria-hidden="true">/</span>
-            <span className="role-accent">{personalData.specialty}</span>
-          </p>
+        <p className="card-bio">{description}</p>
 
-          <p className="hero-description">{personalData.description}</p>
-
-          <div className="hero-stack">
-            <span className="stack-label">Daily drivers</span>
-            <div className="stack-grid">
-              {skillsData.map(skill => (
-                <a
-                  key={skill.name}
-                  href={skill.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="stack-item"
-                  data-tooltip={skill.name}
-                >
-                  <img src={skill.logo} alt={skill.name} loading="lazy" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="hero-actions">
-            <a href={`mailto:${personalData.contact.email}`} className="btn btn-primary">
-              <MailIcon />
-              <span>Email me</span>
-            </a>
-            <Link to="/#work" className="btn btn-ghost">
-              <span>See my work</span>
-              <ArrowIcon />
-            </Link>
-          </div>
-
-          <div className="hero-meta">
-            <span className="meta-item">
-              <PinIcon /> {personalData.contact.location}
-            </span>
-            <a
-              className="meta-item meta-link"
-              href={personalData.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GithubIcon /> @alramdein
-            </a>
-            <a
-              className="meta-item meta-link"
-              href={personalData.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <LinkedinIcon /> LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-metrics">
-          {personalData.metrics.map(metric => (
-            <div className="metric" key={metric.label}>
-              <span className="metric-value">
-                {metric.value}
-                <span className="metric-unit">{metric.unit}</span>
-              </span>
-              <span className="metric-label">{metric.label}</span>
+        <dl className="card-expertise">
+          {expertise.map(item => (
+            <div className="card-skill" key={item.area}>
+              <dt>{item.area}</dt>
+              <dd>{item.detail}</dd>
             </div>
           ))}
+        </dl>
+
+        <div className="card-stack" aria-label="Daily stack">
+          {skillsData.map(skill => (
+            <img key={skill.name} src={skill.logo} alt={skill.name} title={skill.name} loading="lazy" />
+          ))}
+        </div>
+
+        <div className="card-actions">
+          <a href={`mailto:${contact.email}`} className="btn btn-primary">
+            <MailIcon />
+            <span>Email me</span>
+          </a>
+          <div className="card-socials">
+            {SOCIALS.map(item => (
+              <a key={item.key} href={social[item.key]} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label}>
+                <item.Icon />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

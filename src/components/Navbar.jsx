@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import personalData from '../data/personal.json'
-import { MailIcon } from './Icons'
 import './Navbar.css'
 
 const SECTIONS = [
   { id: 'home', label: 'Home' },
-  { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Use cases' },
+  { id: 'writing', label: 'Writing' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -57,10 +55,7 @@ function Navbar() {
       <div className="nav-container">
         <Link to="/" className="logo" onClick={closeMenu}>
           <span className="logo-mark">AR</span>
-          <span className="logo-text">
-            Alif Ramdani
-            <span className="logo-sub">{personalData.role}</span>
-          </span>
+          <span className="logo-text">Alif Ramdani</span>
         </Link>
 
         <button
@@ -87,14 +82,6 @@ function Navbar() {
               </Link>
             ))}
           </div>
-          <a
-            href={`mailto:${personalData.contact.email}`}
-            className="nav-cta"
-            onClick={closeMenu}
-          >
-            <MailIcon />
-            <span>Email Me</span>
-          </a>
         </div>
       </div>
     </nav>
