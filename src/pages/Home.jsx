@@ -14,8 +14,8 @@ function Home() {
   return (
     <>
       <Hero />
-      <Work />
       <Content />
+      <Work />
       <Contact />
     </>
   )
