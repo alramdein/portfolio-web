@@ -15,7 +15,7 @@ function CaseStudy() {
     if (!project) return
     document.title = `${project.title} — Alif Ramdani`
     return () => {
-      document.title = 'Alif Ramdani — Backend Engineer | Distributed & Scalable Systems'
+      document.title = 'Alif Ramdani'
     }
   }, [project])
 

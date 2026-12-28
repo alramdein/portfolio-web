@@ -4,7 +4,7 @@ import Work from '../components/Work'
 import Content from '../components/Content'
 import Contact from '../components/Contact'
 
-const TITLE = 'Alif Ramdani — Backend Engineer | Distributed & Scalable Systems'
+const TITLE = 'Alif Ramdani'
 
 function Home() {
   useEffect(() => {
