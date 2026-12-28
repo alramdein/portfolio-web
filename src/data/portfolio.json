@@ -50,8 +50,8 @@
   },
   {
     "id": 2,
-    "title": "High-Performance API Gateway for Microservices",
-    "tagline": "Canary routing, centralized auth and rate limiting on a forked KrakenD, plus a Kafka-backed access logger that costs nothing at runtime.",
+    "title": "Centralized API Gateway for Microservices",
+    "tagline": "Canary routing, centralized auth and rate limiting on a forked KrakenD, plus a Kafka-backed access logger that stays off the request path.",
     "thumbnail": "/portfolio-2.jpg",
     "metrics": [
       {
@@ -59,12 +59,12 @@
         "label": "requests per day"
       },
       {
-        "value": "99.86%",
-        "label": "SLA"
+        "value": "3 in 1",
+        "label": "canary, auth, rate limits"
       },
       {
-        "value": "0",
-        "label": "logging overhead"
+        "value": "Async",
+        "label": "access logging"
       }
     ],
     "sections": [
@@ -78,14 +78,14 @@
       },
       {
         "heading": "Design",
-        "body": "For optimal routing, I evaluated available caching tools and chose Memcached since the use case only required a simple key-value store with no need for additional features. Memcached also has a significantly lighter footprint compared to alternatives.\n\nFor the paid feature workaround, I modified Lura, the core framework that powers KrakenD. However, this came with a significant tradeoff in maintainability. Every KrakenD update requires a careful rebase, and falling too far behind the main branch accumulates tech debt that becomes increasingly painful to resolve.\n\nFor the path access logger, I used Kafka to collect all incoming log data. Despite recording tens of thousands of requests per day, the plugin introduces no meaningful overhead to the gateway.",
+        "body": "For optimal routing, I evaluated available caching tools and chose Memcached since the use case only required a simple key-value store with no need for additional features. Memcached also has a significantly lighter footprint compared to alternatives.\n\nFor the paid feature workaround, I modified Lura, the core framework that powers KrakenD. However, this came with a significant tradeoff in maintainability. Every KrakenD update requires a careful rebase, and falling too far behind the main branch accumulates tech debt that becomes increasingly painful to resolve.\n\nFor the path access logger, I used Kafka to collect all incoming log data. Logs are sent asynchronously, so requests never wait on logging.",
         "code": "// The proxied request must never wait on logging. Events go into a buffered\n// channel; when it's full we drop and count instead of adding latency to the\n// caller. A dropped log is cheaper than a slow gateway.\ntype AccessLogger struct {\n    events  chan Event\n    dropped atomic.Uint64\n}\n\nfunc (l *AccessLogger) Record(e Event) {\n    select {\n    case l.events <- e:\n    default:\n        l.dropped.Add(1) // exported as a metric, never backpressures the hot path\n    }\n}\n\n// Batch so Kafka sees far fewer, larger writes than there are requests.\n// Flush on whichever comes first: a full batch or the ticker.\nfunc (l *AccessLogger) Run(ctx context.Context, w *kafka.Writer) {\n    batch := make([]kafka.Message, 0, batchSize)\n    tick := time.NewTicker(flushInterval)\n    defer tick.Stop()\n\n    flush := func() {\n        if len(batch) == 0 {\n            return\n        }\n        if err := w.WriteMessages(ctx, batch...); err != nil {\n            l.dropped.Add(uint64(len(batch)))\n        }\n        batch = batch[:0]\n    }\n\n    for {\n        select {\n        case e := <-l.events:\n            if batch = append(batch, e.Message()); len(batch) >= batchSize {\n                flush()\n            }\n        case <-tick.C:\n            flush()\n        case <-ctx.Done():\n            flush()\n            return\n        }\n    }\n}",
         "codeLang": "go",
         "codeCaption": "Non-blocking access logging on the request path"
       },
       {
         "heading": "Result",
-        "body": "All features were shipped to production. The API gateway handles roughly 20,000 requests per day with an SLA of 99.86%. The path access logger gives the team full visibility into every request flowing through the system."
+        "body": "All features were shipped to production. The API gateway handles roughly 20,000 requests per day. Routing, auth and rate limiting now live in one place, and the access logs show the team what traffic is going through it."
       }
     ],
     "skills": [

@@ -4,8 +4,8 @@ import './Navbar.css'
 
 const SECTIONS = [
   { id: 'home', label: 'Home' },
-  { id: 'work', label: 'Use cases' },
   { id: 'writing', label: 'Writing' },
+  { id: 'work', label: 'Use cases' },
   { id: 'contact', label: 'Contact' },
 ]
 
